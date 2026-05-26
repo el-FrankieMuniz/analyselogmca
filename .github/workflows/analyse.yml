@@ -1,0 +1,19 @@
+name: Analyse Logs Linux
+on:
+  push:
+    branches:
+      - main
+jobs:
+  analyse:
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exécution du script
+        run: |
+          chmod +x scripts/analyse_logs.sh
+          ./scripts/analyse_logs.sh
+      - name: Sauvegarder le rapport
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-logs
+          path: reports/report.txt
